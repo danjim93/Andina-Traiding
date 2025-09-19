@@ -1,0 +1,115 @@
+{% load static %}   
+<!DOCTYPE html>  
+<html lang="en">  
+<head> 
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <meta charset="UTF-8">  
+    <title>Index</title>  
+ 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>  
+</head>  
+<body>  
+<form method="POST" class="post-form" action="/atmanagement/comisionista/updateComisionista/{{comisionista.idcomisionista}}">  
+        {% csrf_token %}  
+    <div class="container">  
+<br>  
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <h3>Update Details</h3>  
+    </div>  
+  </div>  
+    <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Comisionista Id:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="idcomisionista" id="id_idcomisionista" required maxlength="20" value="{{ comisionista.idcomisionista }}"/>  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Nombre Comisionista:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="nombre" id="id_comisionista" required maxlength="100" value="{{ comisionista.nombre }}" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Apellido Comisionista</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="apellido" id="id_apellido" required maxlength="20" value="{{ comisionista.apellido }}" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Tipo ID</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="tipoid" id="id_tipoid" required maxlength="100" value="{{ comisionista.tipoid }}" />  
+    </div>  
+  </div> 
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Numero ID:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="numeroid" id="id_numeroId" required maxlength="20" value="{{ comisionista.numeroid }}" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Correo electronico:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="correo" id="id_correo" required maxlength="20" value="{{ comisionista.correo }}" />  
+    </div>  
+  </div>
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Telefono:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="telefono" id="id_telefonoComisionista" required maxlength="100" value="{{ comisionista.telefono }}" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Ciudad ID:</label>  
+    <div class="col-sm-4">  
+      <select name="idciudad" id="id_idciudad"> 
+        {% for ciudad in ciudades %} 
+          {% if ciudad.idciudad == comisionista.idciudad %}
+          <option selected="selected" value="{{ ciudad.idciudad }}" >{{ciudad.ciudad}}</option>
+          {% else %} 
+          <option value="{{ ciudad.idciudad }}" >{{ciudad.ciudad}}</option>
+          {% endif %}
+        
+        {% endfor %} 
+      </select>  
+    </div>  
+  </div>
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Pais ID:</label>  
+    <div class="col-sm-4">
+      <select name="idpais" id="id_idpais"> 
+        {% for pais in paises %} 
+          {% if pais.idpais == comisionista.idpais %}
+          <option selected="selected" value="{{ pais.idpais }}" >{{pais.pais}}</option>
+          {% else %} 
+          <option value="{{ pais.idpais }}" >{{pais.pais}}</option>
+          {% endif %}
+        
+        {% endfor %} 
+      </select>  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Direccion:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="direccion" id="id_idDireccion" required maxlength="20" value="{{ comisionista.direccion }}" /> 
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Usuario ID:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="idusuario" id="id_idusuario" required maxlength="20" value="{{ comisionista.idusuario }}" /> 
+    </div>  
+  </div>      
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <button type="submit" class="btn btn-success">Update</button>  
+    </div>  
+  </div>  
+    </div>  
+</form>  
+</body>  
+</html>  

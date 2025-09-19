@@ -1,0 +1,67 @@
+{% load static %}   
+<!DOCTYPE html>  
+<html lang="en">  
+<head> 
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <meta charset="UTF-8">  
+    <title>Index</title>  
+ 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>  
+</head>  
+<body>  
+<form method="POST" class="post-form" action="/atmanagement/ciudad/updateCiudad/{{ciudad.idciudad}}">  
+        {% csrf_token %}  
+    <div class="container">  
+<br>  
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <h3>Update Details</h3>  
+    </div>  
+  </div>  
+    <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Ciudad Name:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="ciudad" id="id_ciudad" required maxlength="20" value="{{ ciudad.ciudad }}"/>  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+   <label class="col-sm-2 col-form-label">Ciudad idPais:</label>  
+    <div class="col-sm-4">  
+      <select name="idpais" id="id_idpais"> 
+        {% for pais in paises %} 
+          {% if pais.idpais == ciudad.idpais.idpais %}
+          <option selected="selected" value="{{ pais.idpais }}" >{{pais.pais}}</option>
+          {% else %} 
+          <option value="{{ pais.idpais }}" >{{pais.pais}}</option>
+          {% endif %}
+        
+        {% endfor %} 
+      </select>  
+    </div> 
+    </div> 
+    <div class="form-group row">  
+  <label class="col-sm-2 col-form-label">Ciudad id Situacion Economica:</label>  
+  <div class="col-sm-4">
+      <select name="idsituacioneconomica" id="id_idsituacion"> 
+        {% for situacion in situaciones %} 
+          {% if situacion.idsituacioneconomica == ciudad.idsituacioneconomica.idsituacioneconomica %}
+          <option selected="selected" value="{{ situacion.idsituacioneconomica }}" >{{situacion.situacion}}</option>
+          {% else %} 
+          <option value="{{ situacion.idsituacioneconomica }}" >{{situacion.situacion}}</option>
+          {% endif %}
+        
+        {% endfor %} 
+      </select>  
+  </div>  
+  </div>  
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <button type="submit" class="btn btn-success">Update</button>  
+    </div>  
+  </div>  
+    </div>  
+</form>  
+</body>  
+</html>  

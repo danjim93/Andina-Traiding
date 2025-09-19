@@ -1,0 +1,6 @@
+<h1>{{ ciudad.ciudad }} {{ ciudad.idciudad }} {{ ciudad.idpais }} {{ ciudad.idsituacioneconomica }}</h1>
+<ul>
+{% for choice in pais.choice_set.all %}
+    <li>{{ choice.choice_text }}</li>
+{% endfor %}
+</ul>

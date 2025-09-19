@@ -1,0 +1,6 @@
+<h1>{{ orden.accion }}  {{ orden.g_y_p}}</h1>
+<ul>
+{% for choice in accion.choice_set.all %}
+    <li>{{ choice.choice_text }}</li>
+{% endfor %}
+</ul>

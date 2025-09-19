@@ -1,0 +1,55 @@
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+ 
+<p>Hi {{ user.username }}!</p>
+<table class="table table-striped table-bordered table-sm">  
+  <thead class="thead-dark">  
+  <tr>  
+      <th>Orden ID</th>  
+      <th>Inversionista ID</th>  
+      <th>Operacion</th>
+      <th>Accion</th>  
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>G y P</th>
+      <th>Fecha</th>
+  </tr>  
+  </thead>  
+  <tbody>  
+{% for orden in ordenes %}  
+  <tr>  
+      <td>{{ orden.idorden }}</td>
+  
+      <td>{{ orden.idinversionista.idinversionista }}</td>
+      
+      <td>{{ orden.operacion }}</td>
+
+      <td>{{ orden.accion }}</td>
+
+      <td>{{ orden.precio }}</td>
+
+      <td>{{ orden.cantidad }}</td>
+
+      <td>{{ orden.g_y_p }}</td>
+
+      <td>{{ orden.fecha}}</td>
+  
+      <td>  
+          <a href="/atinvestor/orden/search/{{ orden.idorden }}">Cerrar compra</a>  
+      </td>  
+  </tr>  
+{% endfor %}  
+  </tbody>  
+</table>  
+<p><a href="/atinvestor/indexATinvestor">Comprar más</a></p>
+<form action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Log Out</button>
+  </form>
+{% else %}
+<p>You are not logged in</p>
+<p><a href="{% url 'login' %}">Log In</a></p>
+{% endif %}
+{% endblock %}
